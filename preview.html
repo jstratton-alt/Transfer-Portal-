@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Transfer Portal: A Hyperfiction</title>
+<style>
+  :root{
+    --bg:#101820;
+    --panel:#f7f3e8;
+    --ink:#1d1d1d;
+    --accent:#c9a227;
+    --accent2:#1f4e5f;
+    --muted:#666;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family: Georgia, 'Times New Roman', serif;
+    background:linear-gradient(135deg,#101820,#203a43,#101820);
+    color:var(--ink);
+    min-height:100vh;
+  }
+  header{
+    color:white;
+    text-align:center;
+    padding:30px 18px 10px;
+  }
+  header h1{margin:0;font-size:2.3rem;letter-spacing:.5px;}
+  header p{max-width:850px;margin:10px auto;color:#eee;line-height:1.45;}
+  main{max-width:1120px;margin:0 auto;padding:20px;}
+  .card{
+    background:var(--panel);
+    border-radius:18px;
+    padding:24px;
+    box-shadow:0 15px 40px rgba(0,0,0,.35);
+    margin-bottom:22px;
+  }
+  .map-wrap{overflow:auto;padding:10px;}
+  .map{
+    position:relative;
+    min-width:900px;
+    height:600px;
+    background:
+      linear-gradient(rgba(255,255,255,.86),rgba(255,255,255,.86)),
+      repeating-linear-gradient(0deg, transparent 0 38px, rgba(31,78,95,.12) 39px 40px),
+      repeating-linear-gradient(90deg, transparent 0 38px, rgba(31,78,95,.12) 39px 40px);
+    border:4px solid #1f4e5f;
+    border-radius:14px;
+  }
+  .node{
+    position:absolute;
+    width:145px;
+    min-height:62px;
+    border:2px solid #1f4e5f;
+    background:white;
+    border-radius:12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:8px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.2s;
+    box-shadow:0 4px 10px rgba(0,0,0,.18);
+  }
+  .node:hover{transform:translateY(-3px);background:#fff6d6;border-color:#c9a227;}
+  .line{position:absolute;background:#1f4e5f;opacity:.35;transform-origin:left center;}
+  .hline{height:4px;}
+  .vline{width:4px;}
+  #story h2{font-size:2rem;margin-top:0;color:#173640;}
+  #story .stage{font-style:italic;color:#705b0f;font-weight:bold;margin-bottom:12px;}
+  #story p{font-size:1.08rem;line-height:1.65;margin:12px 0;}
+  .choices{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;}
+  button.choice, .homebtn{
+    border:0;
+    background:#1f4e5f;
+    color:white;
+    padding:12px 16px;
+    border-radius:10px;
+    font-weight:bold;
+    cursor:pointer;
+    font-family:Arial, sans-serif;
+  }
+  button.choice:hover,.homebtn:hover{background:#c9a227;color:#101820;}
+  .instructions{font-family:Arial, sans-serif;line-height:1.55;}
+  .footer-note{color:#ddd;text-align:center;font-family:Arial,sans-serif;font-size:.9rem;padding:20px;}
+</style>
+</head>
+<body>
+<header>
+  <h1>The Transfer Portal</h1>
+  <p>An interactive hyperfiction about loyalty, ambition, identity, and the choice every athlete eventually faces: who are you when the game asks more from you than your body?</p>
+</header>
+<main>
+<section class="card instructions">
+  <strong>How to read:</strong> Start with the map below. Click any location to enter a vignette. Each space connects to other parts of the story, but the larger arc follows a college football player deciding whether to stay at his school or enter the transfer portal.
+</section>
+<section class="card map-wrap">
+  <h2 style="margin-top:0;">Interactive Story Map</h2>
+  <p class="map-caption">This visual map is the base for the hyperfiction. Click any location to jump into that part of the story, or follow the numbered path to read it chronologically.</p>
+  <div class="map" aria-label="Clickable football campus story map with twenty vignette locations">
+    <div class="line hline" style="left:135px;top:88px;width:115px;"></div>
+    <div class="line hline" style="left:300px;top:88px;width:115px;"></div>
+    <div class="line hline" style="left:465px;top:88px;width:115px;"></div>
+    <div class="line hline" style="left:630px;top:88px;width:115px;"></div>
+
+    <div class="line hline" style="left:135px;top:205px;width:115px;"></div>
+    <div class="line hline" style="left:300px;top:205px;width:115px;"></div>
+    <div class="line hline" style="left:465px;top:205px;width:115px;"></div>
+    <div class="line hline" style="left:630px;top:205px;width:115px;"></div>
+
+    <div class="line hline" style="left:135px;top:322px;width:115px;"></div>
+    <div class="line hline" style="left:300px;top:322px;width:115px;"></div>
+    <div class="line hline" style="left:465px;top:322px;width:115px;"></div>
+    <div class="line hline" style="left:630px;top:322px;width:115px;"></div>
+
+    <div class="line hline" style="left:135px;top:439px;width:115px;"></div>
+    <div class="line hline" style="left:300px;top:439px;width:115px;"></div>
+    <div class="line hline" style="left:465px;top:439px;width:115px;"></div>
+    <div class="line hline" style="left:630px;top:439px;width:115px;"></div>
+
+    <div class="line vline" style="left:80px;top:110px;height:73px;"></div>
+    <div class="line vline" style="left:80px;top:227px;height:73px;"></div>
+    <div class="line vline" style="left:80px;top:344px;height:73px;"></div>
+
+    <div class="line vline" style="left:740px;top:110px;height:73px;"></div>
+    <div class="line vline" style="left:740px;top:227px;height:73px;"></div>
+    <div class="line vline" style="left:740px;top:344px;height:73px;"></div>
+
+    <div class="node" style="left:20px;top:55px;" onclick="show('dorm')">1<br>Dorm Room</div>
+    <div class="node" style="left:185px;top:55px;" onclick="show('message')">2<br>The Message</div>
+    <div class="node" style="left:350px;top:55px;" onclick="show('locker')">3<br>Locker Room</div>
+    <div class="node" style="left:515px;top:55px;" onclick="show('coach')">4<br>Coach's Office</div>
+    <div class="node" style="left:680px;top:55px;" onclick="show('weight')">5<br>Weight Room</div>
+
+    <div class="node" style="left:20px;top:172px;" onclick="show('film')">6<br>Film Room</div>
+    <div class="node" style="left:185px;top:172px;" onclick="show('quad')">7<br>Campus Quad</div>
+    <div class="node" style="left:350px;top:172px;" onclick="show('academic')">8<br>Academic Center</div>
+    <div class="node" style="left:515px;top:172px;" onclick="show('family')">9<br>Family Call</div>
+    <div class="node" style="left:680px;top:172px;" onclick="show('portal')">10<br>Transfer Portal</div>
+
+    <div class="node" style="left:20px;top:289px;" onclick="show('training')">11<br>Training Facility</div>
+    <div class="node" style="left:185px;top:289px;" onclick="show('visit')">12<br>Recruiting Visit</div>
+    <div class="node" style="left:350px;top:289px;" onclick="show('team')">13<br>Team Meeting</div>
+    <div class="node" style="left:515px;top:289px;" onclick="show('stadium')">14<br>Stadium at Night</div>
+    <div class="node" style="left:680px;top:289px;" onclick="show('injury')">15<br>Injury Scare</div>
+
+    <div class="node" style="left:20px;top:406px;" onclick="show('mentor')">16<br>Mentor's Story</div>
+    <div class="node" style="left:185px;top:406px;" onclick="show('decision')">17<br>The Decision</div>
+    <div class="node" style="left:350px;top:406px;" onclick="show('spring')">18<br>Spring Game</div>
+    <div class="node" style="left:515px;top:406px;" onclick="show('championship')">19<br>Championship Run</div>
+    <div class="node" style="left:680px;top:406px;" onclick="show('graduation')">20<br>Graduation Stage</div>
+  </div>
+</section>
+<section id="story" class="card">
+  <h2>Begin on the Map</h2>
+  <div class="stage">Visual Base / Interactive Home</div>
+  <p>The map is the story’s center. Each place holds a piece of the narrator’s decision. You can read in order by starting at the Dorm Room, or explore the campus like memory: out of order, connected by pressure, loyalty, fear, and hope.</p>
+  <div class="choices"><button class="choice" onclick="show('dorm')">Start at the Dorm Room</button></div>
+</section>
+</main>
+<div class="footer-note">Created as a hyperfiction project with a map-based interactive structure.</div>
+<script>
+const passages = {
+  dorm:{title:'1. Dorm Room',stage:'Ordinary World',body:[`The dorm room smelled like laundry detergent, turf pellets, and the cheap microwave popcorn my roommate kept burning after midnight. My shoulder pads sat in the corner like they were still waiting for me to earn them. Outside the window, campus looked calm, but inside my chest everything felt like fourth-and-one.`, `The season had ended two days earlier. Five wins. Six losses. Too many missed tackles that I could still see when I closed my eyes. I told myself I was tired, but the truth was I felt stuck. Football had always given me direction. Now it was asking me a question I did not know how to answer.`, `Then my phone lit up: Unknown Number. The message was short. “We like your film. You ever think about a fresh start?”`],choices:[['Open the message','message'],['Go to the locker room','locker']]},
+  message:{title:'2. The Message',stage:'Call to Adventure',body:[`I read the text three times before I let myself breathe. A coach from a bigger program had found my highlights online. He said they needed linebackers who could run, hit, and lead. He said I had “real upside.” Nobody had used those words about me in weeks.`, `Part of me wanted to delete the message before temptation got comfortable. Another part of me started imagining new jerseys, bigger crowds, and a depth chart with my name climbing it. The transfer portal was not just a website anymore. It had become a doorway.`, `I did not answer right away. I just stared at the screen until it went black and saw my own face reflected in it, split between loyalty and ambition.`],choices:[['Talk to Coach','coach'],['Walk to the quad','quad']]},
+  locker:{title:'3. Locker Room',stage:'Refusal of the Call',body:[`The locker room was louder than it should have been for a team that had just finished a losing season. Guys were laughing, snapping towels, arguing over music, pretending the hurt had not followed us inside. That was what we did. We turned disappointment into noise.`, `My nameplate still hung above my locker. My gloves were folded on the shelf. A strip of tape with my number was stuck to the metal like a promise. I thought about packing it all into a duffel bag and wondered why the idea made my stomach twist.`, `“You good?” one of the freshmen asked. I nodded too fast. “Yeah,” I said. “Just thinking.” He smiled like he believed me, but I could tell he did not.`],choices:[['Go to Coach’s Office','coach'],['Go to Weight Room','weight']]},
+  coach:{title:"4. Coach's Office",stage:'Meeting Resistance',body:[`Coach’s office looked the same as always: whiteboard covered in formations, old team photos, a half-empty coffee cup beside a stack of recruiting folders. He did not ask why I was there. Coaches have a way of hearing rumors before players say them out loud.`, `“You have to decide what kind of hard you want,” he told me. “Staying is hard. Leaving is hard. Starting over is hard. Being patient is hard. But don’t make a life decision just because you’re tired.”`, `I wanted him to promise me more playing time, more wins, more everything. He did not. He only said, “We need you. But more than that, you need to know who you are when nobody is recruiting you.”`],choices:[['Go watch film','film'],['Call home','family']]},
+  weight:{title:'5. Weight Room',stage:'Meeting the Mentor',body:[`The weight room was empty except for Marcus, one of the older captains, who was finishing squats with no music and no audience. He had the kind of calm that only comes from surviving injuries, depth charts, and coaches yelling your name the wrong way.`, `I told him about the message. He did not act shocked. He just sat on a bench, wrapped his wrist tape tighter, and said, “Everybody wants a sign. Most of the time, the sign is just pressure wearing a costume.”`, `Marcus said he had thought about leaving after his sophomore year too. “I stayed because I still had work to finish here,” he said. “But that was my answer. You have to find yours.”`],choices:[['Go to Film Room','film'],['Visit the Training Facility','training']]},
+  film:{title:'6. Film Room',stage:'Tests and Self-Knowledge',body:[`The projector hummed in the dark. On the screen, I watched myself take one bad angle after another. There I was, frozen forever in the wrong gap, a step late, reaching instead of running my feet. Film never lies, but it also never tells the whole truth.`, `I wanted to blame the scheme, the injuries, the season, the coaches. But after the fifth rewind, I stopped defending myself and started learning. The player on the screen was not finished. He was just exposed.`, `That hurt more than the losses. It also helped. If I left, I would take my mistakes with me. If I stayed, I would have to face them in the same room where they happened.`],choices:[['Go to Academic Center','academic'],['Go to Stadium at Night','stadium']]},
+  quad:{title:'7. Campus Quad',stage:'Crossing into the Larger World',body:[`The campus quad was bright with students walking between classes, backpacks bouncing, coffee cups in hand. Nobody out there cared about missed tackles or transfer rumors. Life kept moving, which felt rude and comforting at the same time.`, `A kid wearing a Butler hoodie stopped me near the fountain. “You’re number five, right?” he asked. I nodded. He told me his little brother came to every game and copied my stance in the backyard. I laughed, but the words stayed with me.`, `I had been thinking about football like it belonged only to me. The quad reminded me that a jersey becomes part of other people’s stories too.`],choices:[['Go to Academic Center','academic'],['Go to Stadium at Night','stadium']]},
+  academic:{title:'8. Academic Center',stage:'A Wider Identity',body:[`The academic center was quieter than the football building. No whistles. No weights dropping. Just laptops, tutoring rooms, and students trying to build futures that did not depend on a scoreboard.`, `Professor Grant saw me in the hallway and asked how I was doing. I almost gave the automatic answer, but something about the silence made honesty easier. “I’m trying to figure out what comes next,” I said.`, `He told me football could open doors, but it could not be the only room I knew how to stand in. “A decision is not just about where you play,” he said. “It is about who you are becoming while you play.”`],choices:[['Call family','family'],['Open the portal website','portal']]},
+  family:{title:'9. Family Phone Call',stage:'The Ordeal Begins',body:[`I called my mom first. She answered on the second ring like she had been waiting. I told her about the message, the coach, the thoughts I had not said out loud. For a moment, all I heard was the hum of home in the background.`, `“Baby, I want you to be happy,” she said. “But happiness is not always the same as escape.” My dad got on the phone after her and asked practical questions: scholarships, credits, coaches, degree plans. Together they sounded like heart and spreadsheet.`, `By the end of the call, I was not closer to an answer. But I was closer to understanding the weight of the question. This was not about quitting or staying. It was about choosing with my eyes open.`],choices:[['Visit the portal site','portal'],['Sit in the stadium','stadium']]},
+  portal:{title:'10. Transfer Portal Website',stage:'Threshold Moment',body:[`The website looked too ordinary for something that could rearrange a life. Boxes, forms, login buttons, warnings written in language that made everything sound simple. It asked for information, not courage.`, `My cursor hovered over the next step. I imagined my name appearing where coaches could see it. I imagined teammates finding out before I told them. I imagined becoming wanted and becoming replaceable at the exact same time.`, `The portal was a threshold. Once crossed, I could not pretend this was only a thought anymore.`],choices:[['Take a recruiting visit','visit'],['Return to the team meeting','team']]},
+  training:{title:'11. Training Facility',stage:'Tests, Allies, and Preparation',body:[`Spring workouts began before the sun had fully committed to rising. The training facility buzzed with tired bodies trying to become stronger than last season’s mistakes. Every sprint felt like an answer I had not yet spoken.`, `Some teammates knew something was going on. Nobody pushed me, but I noticed who stayed after lifts, who asked if I needed a spot, who slapped my helmet when I finished first in a drill. Loyalty was not always a speech. Sometimes it was a hand on your back when your legs were gone.`, `I wondered whether leaving would make me brave or whether staying would.`],choices:[['Go to Team Meeting','team'],['Face an injury scare','injury']]},
+  visit:{title:'12. Recruiting Visit',stage:'Temptation and Possible Reward',body:[`The other campus was beautiful in the way places are beautiful when they do not yet know your failures. The locker room smelled new. The stadium seats climbed higher than ours. Coaches smiled like they had already decided I could become someone important there.`, `They showed me a jersey with my number. They talked about exposure, development, winning. For a few hours, I let myself enjoy being wanted. It felt good, and that scared me because good feelings can make bad decisions look wise.`, `On the flight back, I looked at the clouds and realized the visit had not solved anything. It had only shown me what leaving might offer. It had not told me what leaving might cost.`],choices:[['Return for Team Meeting','team'],['Talk to former player','mentor']]},
+  team:{title:'13. Team Meeting',stage:'Approach to the Inmost Cave',body:[`The team meeting started with silence. Coach stood at the front and let us sit inside the disappointment we had been trying to outrun. Then he wrote one word on the board: STANDARD.`, `He said next season would not be fixed by slogans. It would be fixed by details, accountability, and players who chose to be all in before the wins arrived. I felt the words land heavier than they should have.`, `Around me were guys who had bled through the same practices and walked off the same losing field. I had been asking whether this team was good enough for me. For the first time, I asked whether I had been good enough for this team.`],choices:[['Go to Stadium at Night','stadium'],['Continue to Spring Game','spring']]},
+  stadium:{title:'14. Stadium at Night',stage:'Reflection Before the Decision',body:[`At night, the stadium looked less like a battlefield and more like a church. Empty bleachers. Dark press box. Goalposts standing still against the sky. I walked to the fifty-yard line and sat down where noise usually swallowed thought.`, `I remembered my first game, the first time my name was announced, the first time I missed a tackle and wanted the earth to open. All of it lived here together: pride, shame, hope, fear.`, `The field did not tell me what to do. It only reminded me that every dream has a place where it becomes real, and real things are never as clean as dreams.`],choices:[['Hear the mentor’s story','mentor'],['Make the decision','decision']]},
+  injury:{title:'15. Injury Scare',stage:'Ordeal',body:[`During a pursuit drill, my foot caught the turf wrong and pain shot up my leg. I hit the ground hard, grabbing my ankle while everyone circled around. For ten seconds, the whole future shrank to one joint.`, `The trainer said it was only a sprain, but “only” did not feel small when I sat with ice wrapped around my ankle. I thought about how quickly plans disappear. Transfer plans. Starting plans. Life plans.`, `For the first time, I understood that the question was not just where I could get more. It was where I would still know who I was if football gave me less.`],choices:[['Talk to mentor','mentor'],['Go to Decision','decision']]},
+  mentor:{title:"16. Mentor's Story",stage:'Wisdom from the Road',body:[`Marcus brought me dinner after the injury scare, even though I told him I was fine. He sat across from me in the training room and told me about a former teammate who transferred looking for a better situation.`, `“He got the bigger stadium,” Marcus said. “But he never found his people.” Then he paused. “That does not mean transferring is wrong. Sometimes it is right. But you better know what you are chasing. Because if you only chase applause, you will always need more.”`, `I asked him what he would do if he were me. He shook his head. “That is the one thing I can’t answer. A mentor can point at the door. You still have to walk through it.”`],choices:[['Make the decision','decision'],['Go to Spring Game','spring']]},
+  decision:{title:'17. The Decision',stage:'Crisis and Choice',body:[`I sat alone in the locker room with two tabs open on my laptop. One was the portal form. The other was my degree plan, my schedule, and a photo from our last team community event. It felt strange that a life could be divided by browser tabs.`, `I thought about the other school, the bigger crowds, the promise of something new. Then I thought about the freshman who asked if I was good, the kid on the quad, Coach’s warning, Marcus’s story, and the mistakes on film that still had my name on them.`, `I closed the portal tab. Not because staying was easier. Because for me, at this moment, staying was the harder thing that felt honest.`],choices:[['Play the Spring Game','spring'],['Go to Championship Run','championship']]},
+  spring:{title:'18. Spring Game',stage:'First Return with Commitment',body:[`The spring game did not count in the standings, but it counted to me. My ankle was taped, my nerves were loud, and the younger players looked at me like I was supposed to know something. Maybe leadership was just acting steady until steadiness became real.`, `On the first drive, I filled the right gap and made a clean tackle. Nothing spectacular. No highlight. Just the right read, the right step, the right finish. My teammates slapped my helmet like I had scored a touchdown.`, `For the first time in months, I did not feel trapped. I felt chosen, partly by the team, but mostly by myself.`],choices:[['Move into the season','championship'],['Return to the map','home']]},
+  championship:{title:'19. Championship Run',stage:'Resurrection',body:[`The next season did not turn into a movie overnight. We still had bad practices. We still got yelled at. We still had games where the fourth quarter felt like a test designed by somebody cruel.`, `But something had changed. I stopped waiting for the program to prove it deserved me and started proving what I could give to it. Other players did the same. The team became less talented on paper than some opponents, but harder to break.`, `By November, we were playing for a conference title. In the final game, with the crowd shaking and the other team driving, I heard Coach yell my name. I knew the call. I knew the gap. This time, I arrived on time.`],choices:[['Finish at Graduation','graduation'],['Return to Stadium','stadium']]},
+  graduation:{title:'20. Graduation Stage',stage:'Return with the Elixir',body:[`At graduation, the gown felt stranger than any jersey I had ever worn. My family waved from the stands. Teammates shouted my name. Professors smiled like they had known the ending before I did.`, `I thought the transfer portal had asked me whether I wanted to leave. Really, it had asked me what kind of person I wanted to become. The answer was not the same for every athlete. It was not even the same for every season. But it had to be honest.`, `When I walked across the stage, I understood the elixir I was carrying back: football can shape you, but it cannot be allowed to own you. A jersey is powerful, but the person inside it has to be stronger.`],choices:[['Return to the map','home'],['Start over','dorm']]}
+};
+function show(key){
+  if(key==='home'){
+    document.getElementById('story').innerHTML = `<h2>Begin on the Map</h2><div class="stage">Visual Base / Interactive Home</div><p>The map is the story’s center. Each place holds a piece of the narrator’s decision. You can read in order by starting at the Dorm Room, or explore the campus like memory: out of order, connected by pressure, loyalty, fear, and hope.</p><div class="choices"><button class="choice" onclick="show('dorm')">Start at the Dorm Room</button></div>`;
+    window.scrollTo({top:document.getElementById('story').offsetTop-20,behavior:'smooth'});
+    return;
+  }
+  const p = passages[key];
+  const body = p.body.map(x=>`<p>${x}</p>`).join('');
+  const choices = p.choices.map(c=>`<button class="choice" onclick="show('${c[1]}')">${c[0]}</button>`).join('') + `<button class="choice" onclick="show('home')">Back to Map Home</button>`;
+  document.getElementById('story').innerHTML = `<h2>${p.title}</h2><div class="stage">${p.stage}</div>${body}<div class="choices">${choices}</div>`;
+  window.scrollTo({top:document.getElementById('story').offsetTop-20,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
